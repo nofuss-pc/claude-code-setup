@@ -2,5 +2,8 @@
   "name": "session-relay",
   "version": "0.1.0",
   "description": "Relays a project's work through fresh sessions: an approved plan hands off to a build session on the model and effort the plan names, a finished build hands off to a review session that plans the next phase.",
-  "types": "./types/index.d.ts"
+  "types": "./types/index.d.ts",
+  "author": {
+    "name": "nofuss-pc"
+  }
 }

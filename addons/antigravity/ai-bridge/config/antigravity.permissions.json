@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "deny": [
+      "command(claude)",
+      "command(claude.exe)",
+      "command(agy)",
+      "command(agy.exe)",
+      "command(gemini)",
+      "command(regex:.*[/\\\\](claude|agy|gemini)(\\.exe|\\.cmd)?)"
+    ],
+    "ask": [
+      "mcp(claude-bridge/ask_claude)"
+    ],
+    "allow": [
+      "mcp(claude-bridge/claude_job)"
+    ]
+  }
+}

@@ -14,6 +14,14 @@ The shell-guards mod, the fleet-win plugin and the guard rules in full-auto are 
 - **Mentions.** A command that only mentions a guarded word (a note, a search) may be refused; use the Write or Grep tool for those.
 - **Time and size.** A command too long or too slow to read is refused rather than passed.
 
+### Add-ons
+
+- **Antigravity runs broken hooks.** If agy-guard cannot run at all (Node missing, its hook file unreadable, the process killed), Antigravity treats the call as allowed; only organization-required hooks fail closed there.
+- **Saved approvals.** An "always allow" rule saved in Antigravity's own settings applies to bridge jobs too.
+- **New versions.** A new Antigravity version can change how hooks, approvals or announcements work before anyone notices.
+- **What the bridge sees.** The bridge judges the calls Antigravity announces; a program started without an announcement, or what a running command does after it was allowed, is checked only after the job (changed files, config hashes, the job footer).
+- **`full` access** is an unrestricted shell as you.
+
 There is deliberately no list of specific forms here.
 
 ## Reporting a problem

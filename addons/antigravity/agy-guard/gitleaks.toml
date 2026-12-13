@@ -1,0 +1,6 @@
+# agy-guard's gitleaks config for Antigravity's pushes: gitleaks' default rules, and no allowlist.
+# Passed with --config so a .gitleaks.toml inside the mirror is never read.
+title = "agy-guard push scan"
+
+[extend]
+useDefault = true

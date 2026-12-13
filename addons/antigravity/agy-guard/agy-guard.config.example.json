@@ -1,0 +1,25 @@
+{
+  "work": "D:/antigravity-work",
+  "bridgeRoots": [
+    "D:/projects"
+  ],
+  "protect": [
+    {
+      "path": "D:/work",
+      "label": "D:\\work"
+    }
+  ],
+  "secretPaths": [
+    "D:/keys",
+    "*/.my-tool-secret"
+  ],
+  "readZones": [
+    "D:/tools"
+  ],
+  "drives": [
+    "D:"
+  ],
+  "pushOwner": "",
+  "gitleaks": "",
+  "gitleaksSha256": ""
+}

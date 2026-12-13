@@ -1,0 +1,4 @@
+{
+  "sha256": "",
+  "note": "Empty on purpose: until you have read this copy of the bridge, \"edit\" and \"full\" are refused and \"read\" runs. After your review, run `node tools/code-hash.mjs` in the ai-bridge folder and put the hash it prints here. Any later change to agy-bridge/, claude-bridge/ or lib/ changes the hash, and the bridge falls back to read until you record the new one."
+}

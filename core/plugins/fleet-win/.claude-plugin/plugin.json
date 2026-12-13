@@ -1,1 +1,8 @@
-{ "name": "fleet-win", "version": "0.3.0", "description": "Windows guardrail hooks" }
+{
+  "name": "fleet-win",
+  "version": "0.3.0",
+  "description": "Windows guardrail hooks",
+  "author": {
+    "name": "nofuss-pc"
+  }
+}

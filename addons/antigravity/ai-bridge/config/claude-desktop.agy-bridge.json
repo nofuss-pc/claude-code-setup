@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "agy-bridge": {
+      "command": "{{NODE}}",
+      "args": ["{{BRIDGE_HOME}}/agy-bridge/server.mjs"],
+      "env": {
+        "AGY_PATH": "{{AGY}}",
+        "AGY_BRIDGE_ROOTS": "{{ROOTS}}",
+        "AGY_BRIDGE_RESULTS_DIR": "{{RESULTS}}"
+      }
+    }
+  }
+}

@@ -22,3 +22,15 @@ The claude.ai account brings its own skills (documents, spreadsheets, PDFs, slid
 ## A note on rea
 
 rea drives debuggers and device tools. If you use it, keep its write locations, devices and endpoints narrow in its own configuration. The shell-guards mod in this repository does not include rea-specific rules.
+
+## Programs the add-ons use (not included)
+
+The add-ons call these; install them yourself from their own sites, and read their terms:
+
+| program | used by | what for |
+|---|---|---|
+| Google Antigravity and its `agy` command | antigravity | the agent that does the delegated work, on your Google plan |
+| llama.cpp (`llama-server`) | local-llm | runs the local model |
+| LM Studio (optional) | local-llm | used instead of llama-server when it already has a model loaded |
+| Python packages `httpx`, `mcp` | local-llm | the MCP server and its HTTP client |
+| gitleaks (optional) | antigravity (agy-guard) | scans a mirror before an Antigravity push; pushes stay off until you set it and its hash |

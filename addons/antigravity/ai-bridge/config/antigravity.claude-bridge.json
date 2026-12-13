@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "claude-bridge": {
+      "command": "{{NODE}}",
+      "args": ["{{BRIDGE_HOME}}/claude-bridge/server.mjs"],
+      "env": {
+        "CLAUDE_PATH": "{{CLAUDE}}",
+        "CLAUDE_BRIDGE_ROOTS": "{{ROOTS}}"
+      }
+    }
+  }
+}

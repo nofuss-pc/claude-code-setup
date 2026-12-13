@@ -1,5 +1,8 @@
 {
   "name": "shell-guards",
   "version": "1.0.0",
-  "description": "Guards on every Bash/PowerShell call: refuses shell tracing, environment dumps, secret files or secret variables printed to the transcript, history-rewriting git pushes, model choices that resolve to Fable, writes into the guards' own folders and Claude's settings, and removing, moving or renaming a drive root, a system folder, the user profile or ~/.claude in any spelling (wrapped, encoded, printf or echo piped into a shell); visibly rewrites python3 to python (the Microsoft Store stub on Windows)."
+  "description": "Guards on every Bash/PowerShell call: refuses shell tracing, environment dumps, secret files or secret variables printed to the transcript, history-rewriting git pushes, model choices that resolve to Fable, writes into the guards' own folders and Claude's settings, and removing, moving or renaming a drive root, a system folder, the user profile or ~/.claude in any spelling (wrapped, encoded, printf or echo piped into a shell); visibly rewrites python3 to python (the Microsoft Store stub on Windows).",
+  "author": {
+    "name": "nofuss-pc"
+  }
 }

@@ -1,0 +1,37 @@
+{
+  "mirrorRoot": "D:\\antigravity-work",
+  "projects": {
+    "my-app": "D:\\work\\my-app",
+    "notes": "D:\\work\\notes"
+  },
+  "topSkip": {
+    "D:\\work\\my-app": [
+      "out",
+      "android",
+      "ios"
+    ]
+  },
+  "projectSkip": {
+    "D:\\work\\my-app": [
+      [
+        "decomp*",
+        "captur*"
+      ],
+      [
+        "*.log",
+        "*.apk",
+        "*.keystore"
+      ]
+    ]
+  },
+  "reviewFlag": {
+    "my-app": [
+      "src/auth/",
+      "package.json",
+      "package-lock.json"
+    ]
+  },
+  "outsideBases": [
+    "D:\\"
+  ]
+}

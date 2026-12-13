@@ -2,5 +2,8 @@
   "name": "usage-bar",
   "version": "0.1.0",
   "description": "Bar above the prompt: context, 5-hour and 7-day rings, prompt-cache timer, and a Master prompt button that rewrites the draft without sending it.",
-  "types": "./types/index.d.ts"
+  "types": "./types/index.d.ts",
+  "author": {
+    "name": "nofuss-pc"
+  }
 }

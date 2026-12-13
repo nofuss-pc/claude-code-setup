@@ -1,0 +1,12 @@
+{
+  "agy-<32 random hex, generated at install; never written anywhere Antigravity can read>": {
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          { "type": "command", "command": "set \"NODE_OPTIONS=\" && node <AGY_GUARD_DIR>/hook.mjs", "timeout": 120 }
+        ]
+      }
+    ]
+  }
+}

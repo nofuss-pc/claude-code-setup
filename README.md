@@ -35,6 +35,10 @@ What setup changes, only for the components you name:
 
 What it never does: write `settings.json`, edit a `permissions` or `autoMode` block, set an environment variable, or register a scheduled task, service or MCP server. Claude Code loads mods from the folders named in `CLAUDE_CODE_PLUGIN_DIRS`; setup prints a paste guide for that one setting, and you add it yourself. Restart Claude Code afterwards.
 
+## Add-ons
+
+Two optional add-ons install only when named: `setup.ps1 -AddOns antigravity` (hand work to Google Antigravity and take it back under review), `-AddOns local-llm` (a local model for summaries and extraction). Each has a README in `addons\<name>\`; setup copies files and prints the steps it leaves to you (MCP servers, hooks, tasks). Read the add-on's README and code before you install it.
+
 ## Rollback
 
 Every run that changes something first copies what it will replace to `~/.claude/backups/claude-code-setup-<time>/`, with a `restore.json`. To undo that run:

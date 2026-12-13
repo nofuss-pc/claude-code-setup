@@ -54,6 +54,17 @@ jobs:
           }
           claude plugin validate core/plugins/fleet-win; if ($LASTEXITCODE -ne 0) { $bad++ }
           if ($bad) { throw "$bad check(s) failed" }
+      - name: Add-on self-tests (agsync, agy-guard watcher) and fail-closed tests
+        shell: powershell
+        run: |
+          python addons/antigravity/agsync/agsync.py selftest
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python addons/antigravity/agsync/test_failclosed.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node --test addons/antigravity/agy-guard/failclosed.test.mjs addons/antigravity/ai-bridge/test/failclosed.test.mjs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          powershell.exe -NoProfile -ExecutionPolicy Bypass -File addons/antigravity/agy-guard/watcher.ps1 -SelfTest
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: fleet-win guard table (Windows PowerShell 5.1)
         shell: powershell
         run: powershell.exe -NoProfile -ExecutionPolicy Bypass -File core/plugins/fleet-win/hooks/guard.test.ps1

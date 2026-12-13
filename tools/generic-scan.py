@@ -62,7 +62,7 @@ for dp, dn, fn in os.walk(ROOT):
                         bad.append((rel, i, name, m.group(0)))
             for m in TOKEN.finditer(line):
                 t = m.group(0)
-                if HEX_ONLY.match(t) or entropy(t) < ENTROPY_MIN or 'ABCDEFGHIJKLMNOPQRSTUVWXYZ' in t:  # an alphabet table, not a secret
+                if HEX_ONLY.match(t) or entropy(t) < ENTROPY_MIN or 'ABCDEFGHIJKLMNOPQRSTUVWXYZ' in t.upper():  # an alphabet table, not a secret
                     continue
                 bad.append((rel, i, 'high entropy', t[:12] + '...'))
 for b in bad:

@@ -30,7 +30,7 @@ const MOVED = { plugin: 'full-auto', key: 'moved' } as const
 const PAUSED = { plugin: 'full-auto', key: 'paused' } as const
 const PUSHED = { plugin: 'full-auto', key: 'pushed' } as const
 const STATUS = { plugin: 'full-auto', key: 'status' } as const
-const etTime = () => new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })
+const localTime = () => new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })
 const CLOSED = { plugin: 'full-auto', key: 'closed' } as const
 const TOOL = 'mcp__full-auto__claim'
 const PREFIX = 'mcp__full-auto__'
@@ -1258,8 +1258,8 @@ export const register: Register = on => {
           : '') + (oldChief ? ` The previous chief (${old?.chiefLocal ?? oldChief}) was told.` : '')
       return {
         text: v === 'chief'
-          ? `Full Auto is ON for ${key}; this session is the chief, and the orchestrator is now its overseer (${etTime()}).${note}`
-          : `Full Auto is ON for ${key}; this session is the ${both ? 'chief and orchestrator' : leadOf(next)}.${both ? ' This session is the chief; it starts its Opus overseer on your next message here.' : ''} (${etTime()})${note}`,
+          ? `Full Auto is ON for ${key}; this session is the chief, and the orchestrator is now its overseer (${localTime()}).${note}`
+          : `Full Auto is ON for ${key}; this session is the ${both ? 'chief and orchestrator' : leadOf(next)}.${both ? ' This session is the chief; it starts its Opus overseer on your next message here.' : ''} (${localTime()})${note}`,
 
         context: [v === 'chief' ? textOf(v, key, undefined, next, id) : `${ON_NOTE(now())}\n\n${textOf(v, key, undefined, next, id)}`],
       }
@@ -1271,7 +1271,7 @@ export const register: Register = on => {
     const after = await read($, key)
     await $.state.set(SEEN, seenOf(after, variantOf(after, await $.session.id())))
     return {
-      text: scope === 'all' ? `Full Auto is OFF in every project (${keys.length}) (${etTime()}).` : `Full Auto is OFF for ${key} (${etTime()}).`,
+      text: scope === 'all' ? `Full Auto is OFF in every project (${keys.length}) (${localTime()}).` : `Full Auto is OFF for ${key} (${localTime()}).`,
       context: [OFF_NOTE(now())],
     }
   }).catch(() => ({ text: 'full-auto: the command failed or ran late; it may not have finished. Check with /full-auto status.' }))

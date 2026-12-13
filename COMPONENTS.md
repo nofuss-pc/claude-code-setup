@@ -1,6 +1,6 @@
 # Components
 
-Core is the main package; each Core component installs on its own (`setup.ps1 -Components <name>`). Add-ons (`addons\`) are separate and install only when named; none ships in this version yet.
+Core is the main package; each Core component installs on its own (`setup.ps1 -Components <name>`). Add-ons (`addons\`) are separate and install only when named (`setup.ps1 -AddOns <name>`): Antigravity and Local-LLM, described at the end.
 
 All mods and plugins below are loaded by Claude Code from `~/.claude/mods`, once that folder is named in `CLAUDE_CODE_PLUGIN_DIRS` (setup prints how). They run inside Claude Code on every session, in every folder. To remove one: rename or move its folder out of `~/.claude/mods` and restart Claude Code, or use `setup.ps1 -Rollback`.
 
@@ -65,7 +65,7 @@ It also rewrites `python3` to `python` (the Microsoft Store stub on Windows) and
 
 **What it does.** A per-project switch, `/full-auto on|off|status`, typed by you. When on, one session becomes the project's orchestrator: other sessions send it their decisions and plans instead of asking you, and it answers routine ones, keeping a state file in the project's `.relay` folder. With a Fable session as chief, an Opus overseer runs the sessions and the chief plans with you; without Fable, the orchestrator does both. A status pane lists every Full Auto session and what waits on you. It adds `mcp__full-auto__*` tools (status, hold, release, pause, requests between projects) inside Claude Code, refuses Fable model values in agent definitions and settings files, and refuses archiving a role holder.
 
-It also contains an inert reader for job records of a separate bridge add-on: without that add-on (not in this version) it finds no records and draws nothing.
+It also contains a reader for job records of the Antigravity add-on's bridge: without that add-on it finds no records and draws nothing.
 
 **What it changes.** Its own plugin store (Claude Code's per-plugin storage) and the state file in a project where you turned it on.
 
@@ -83,6 +83,28 @@ It also contains an inert reader for job records of a separate bridge add-on: wi
 
 **Remove.** Rename or move `~/.claude/mods/fleet-win`.
 
+## Add-on: antigravity
+
+**What it does.** Hands self-contained work from Claude Code to Google Antigravity's `agy` agent and takes the result back under review: the ai-bridge MCP servers (`ask_antigravity`, `antigravity_job`, `antigravity_models`; optional `claude-bridge` the other way), agy-guard (a PreToolUse hook for Antigravity that runs the shell-guards rules plus its own, with a watcher), agsync (project mirrors with their history kept outside them, `status`/`diff`/`patch`/`push --reviewed`), and three skills (`antigravity-delegation`, `gemini-review`, `setup-improvement-research`).
+
+**What it changes.** Copies to `~/.claude/addons/antigravity`, `~/.claude/agsync` and `~/.claude/skills`, and adds a marked "Delegating to Antigravity" block to CLAUDE.md. The MCP registration, Antigravity's hook file and the watcher task are yours to add (setup prints the steps; [addons/antigravity/README.md](addons/antigravity/README.md) has them in full).
+
+**Safety defaults.** The bridge ships with no reviewed code hash and no approved models, so only `read` jobs run until you review the code and list a model. agy-guard refuses every call while its watcher is not running, and it fails closed on a bad config file.
+
+**Needs / costs.** The Antigravity app and `agy`, Node 24+, Python 3.11+, Git, the Core shell-guards mod. Jobs use your Google plan, not Claude usage.
+
+**Remove.** Unregister the MCP server, remove the hook entry and the watcher task, then delete the folders.
+
+## Add-on: local-llm
+
+**What it does.** The `local-qwen` MCP server (`qwen_summarize_file`, `qwen_extract`, `qwen_ask`, `qwen_health`) for summaries and extraction by file path on a local model, with `start-llama.ps1` (llama.cpp's `llama-server`, example profiles), `idle-stop.ps1` (stops it after 30 idle minutes) and `check-gpu.ps1`.
+
+**What it changes.** Copies to `~/.claude/addons/local-llm` and adds a marked "Delegating to a local model" block to CLAUDE.md. You register the MCP server.
+
+**Needs / costs.** An NVIDIA GPU with enough memory, a `llama-server` build, a GGUF model, Python with `httpx` and `mcp`. Free to run; power and GPU time are yours.
+
+**Remove.** Unregister the MCP server and delete the folder. See [addons/local-llm/README.md](addons/local-llm/README.md).
+
 ## setup.ps1
 
-Audit by default; installs only named components after a backup; `-DryRun`, `-Rollback`, `-SelfTest`, `-Dest`. Never writes `settings.json` or environment variables. See [README.md](README.md).
+Audit by default; installs only named components and add-ons after a backup; `-DryRun`, `-Rollback`, `-SelfTest`, `-Dest`. Never writes `settings.json` or environment variables. See [README.md](README.md).

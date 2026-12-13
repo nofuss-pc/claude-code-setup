@@ -1,0 +1,7 @@
+{
+  "versions": {},
+  "askGraceMs": 5000,
+  "askGraceMsByModel": {},
+  "changelogChecked": [],
+  "note": "Empty on purpose: no model may run at \"edit\" or \"full\" until you add it. Try a model family at \"read\" first, watch what it asks for, then list it under the agy version you tried it on, for example \"versions\": { \"1.5.30\": [\"gemini-x\"] }. A family matches its own id and the id plus -low, -medium or -high. \"full\" needs the exact agy version and a family listed under it. askGraceMs (100-30000): how long an announced write or command that did not ask first gets to turn into a permission request before the job is stopped; askGraceMsByModel gives slower families more."
+}

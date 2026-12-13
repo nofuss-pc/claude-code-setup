@@ -30,7 +30,7 @@ A classifier judges each call that no permission rule settles.
 - "a hook changed this call's input": send the exact quoted input once more. Never a third time.
 - "no verdict (it skipped this action)": do not retry. Park it and say so.
 - After repeated refusals, stop and ask the user instead of trying variations.
-- A session never changes its own or another session's permission mode, and never edits a settings file's `permissions` or `autoMode` block.
+- A session never changes another session's permission mode. It changes its own only through the app's approval card, which the user answers (session-relay asks for this only to restore a bypass mode the user had already chosen before plan mode). It never edits a settings file's `permissions` or `autoMode` block.
 - Mods: never Write or Edit under `~/.claude/mods` (the shell-guards mod refuses it). Stage a change in a folder of its own, run `claude plugin test` and `claude plugin validate` there, and let the user copy it in.
 
 # Stack choices (all projects)
