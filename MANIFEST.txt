@@ -97,7 +97,7 @@ cab84c646586311aee1137f850fd5d3c313f4ba866e26bc64e39fbf769524d68  core/plugins/f
 1d0feb7ba2f4fc56a8414fea6c8d05e66ee5a8369c14b61730cbd4f9b7641f83  core/plugins/full-auto/hooks/claude-agents.ts
 95ed548f95111d341f3005e4e04246961ca4a131e0c7f00122be785743365046  core/plugins/full-auto/hooks/cross.ts
 b07a895995a3b07064579d227fabcdf3c6092b2178bc20f516364ddeb5d15d03  core/plugins/full-auto/hooks/fable-matcher.ts
-a1f39c148bb412f1196addbf4934fc8516eeeb8b05957c513e6629b7dcc7a2b8  core/plugins/full-auto/hooks/full-auto.test.ts
+612f94f935d82feed5172b350ba96842745411dbbe4a805a41934f0362cf7f0f  core/plugins/full-auto/hooks/full-auto.test.ts
 d842d789476d67282d0f04b7e5fdc68a3d981ccec65dd79cfa2d11eed13fb828  core/plugins/full-auto/hooks/hooks.json
 594f7316e744d3ec825b301891bd0553e085dcec8bcc76eba7e65bc0e884acb8  core/plugins/full-auto/hooks/jobs.tsx
 41d3d332567514e924d7726b41f63b3a309983d9fd498bc06d03468c4ee3344e  core/plugins/full-auto/hooks/register.tsx
