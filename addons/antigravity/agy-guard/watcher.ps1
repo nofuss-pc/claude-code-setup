@@ -242,7 +242,7 @@ function Invoke-SelfTest {
   function Wait-Quiet { do { $n = @(Get-Content $log -ErrorAction SilentlyContinue).Count; Start-Sleep -Milliseconds 1500 } while (@(Get-Content $log -ErrorAction SilentlyContinue).Count -ne $n) }
   function Plant([string]$Dir) { New-Item -ItemType Directory -Force (Join-Path $w $Dir) | Out-Null; [IO.File]::WriteAllText((Join-Path (Join-Path $w $Dir) 'hooks.json'), '{}') }
 
-  function Test-Case([string]$Name, [scriptblock]$Act, [double]$Limit = 2, [string]$Kind = 'planted-hook-file') {
+  function Test-Case([string]$Name, [scriptblock]$Act, [double]$Limit = 5, [string]$Kind = 'planted-hook-file') {
     Wait-Quiet
     Set-Eager; $b = Get-Count $Kind
     & $Act

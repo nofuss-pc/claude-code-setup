@@ -69,6 +69,6 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\core\plugins\fleet-win\hoo
 
 Every TypeScript mod has its tests beside it (`claude plugin test <folder>`). CI runs a secret scan, a generic scan and the tests on every push and pull request.
 
-## Licence
+## License
 
 MIT, see [LICENSE](LICENSE).

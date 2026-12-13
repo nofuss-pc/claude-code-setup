@@ -1,6 +1,6 @@
 {
   "name": "full-auto",
-  "version": "0.7.14",
+  "version": "0.7.16",
   "description": "Full Auto: a per-project switch (/full-auto on|off|status) that makes one session the orchestrator of the project's other sessions, deciding routine calls for the user.",
   "types": "./types/index.d.ts",
   "author": {

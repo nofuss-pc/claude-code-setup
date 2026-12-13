@@ -204,6 +204,36 @@ test('a held worker is refused work and cards, allowed reading and its position 
   expect(ran).toEqual(['Read', 'Write', 'ToolSearch', 'SendMessage'])
 })
 
+test('a held or paused session, its subagents too, may hand back and close its turn; the refusal names what works', async ($, on) => {
+  const s = engine(on, ON_WITH({ s1: { reason: 'stop', since: 't' } }))
+  const ran = core(on)
+  const TEXT_ONLY = ['SubagentHandback', 'mcp__ccd_turn__wrap_up', 'mcp__ccd_turn__update_plan']
+  const check = async () => {
+    for (const tool of TEXT_ONLY) for (const extra of [{}, { agentId: 'a1' }]) expect((await call($, tool, extra)).deny).toBeUndefined()
+    for (const [tool, args] of [['Bash', { command: 'ls' }], ['Write', { file_path: 'F:\\src\\Demo\\a.ts' }]] as const) {
+      const deny = String((await call($, tool, args)).deny)
+      expect(deny).toContain('SubagentHandback, wrap_up, update_plan')
+      expect(deny).toContain('under f:/src/demo/.relay/')
+    }
+  }
+  await check()
+  s.store.set(KEY, { on: true, orchestrator: 'o', since: 't' })
+  s.store.set('pause:s1', { id: 'p-00000000000a', reason: 'reboot', since: NOW(), by: 'o', project: KEY })
+  await check()
+  expect(ran.filter(t => !TEXT_ONLY.includes(t))).toEqual([])
+})
+
+test('the overseer and the one-session orchestrator are told to bring LIVE.md current at hand-over; a worker is not', async ($, on) => {
+  const s = engine(on, ON_WITH())
+  const LINE = "At every hand-over, bring the project's LIVE.md current, where it has one."
+  s.id = 'o'
+  expect(await section($)).toContain(LINE)
+  s.store.set(KEY, { on: true, orchestrator: 'o', chief: 'c', since: 't' })
+  expect(await section($)).toContain(LINE)
+  s.id = 'w'
+  expect(await section($)).not.toContain(LINE)
+})
+
 test('a hold on every worker never holds the orchestrator', async ($, on) => {
   const s = engine(on, ON_WITH({ '*': { reason: 'all stop', since: 't' } }))
   const ran = core(on)

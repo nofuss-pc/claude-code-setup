@@ -43,7 +43,12 @@ jobs:
           node-version: '24'
       - name: Install Claude Code (pinned)
         shell: pwsh
-        run: npm install -g @anthropic-ai/claude-code@2.1.329 --ignore-scripts
+        # --ignore-scripts skips every install script; then only Claude Code's own pinned one runs, which puts claude.exe in place
+        run: |
+          npm install -g @anthropic-ai/claude-code@2.1.329 --ignore-scripts
+          Push-Location (Join-Path (npm root -g) '@anthropic-ai/claude-code'); node install.cjs; $rc = $LASTEXITCODE; Pop-Location
+          if ($rc -ne 0) { throw 'Claude Code install script failed' }
+          claude --version
       - name: Validate and test the mods and plugins
         shell: pwsh
         run: |
