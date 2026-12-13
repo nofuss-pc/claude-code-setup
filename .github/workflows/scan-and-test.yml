@@ -62,6 +62,8 @@ jobs:
       - name: Add-on self-tests (agsync, agy-guard watcher) and fail-closed tests
         shell: powershell
         run: |
+          # agsync refuses a mirror under a link or reparse point, and the runner's default temp folder is under one
+          New-Item -ItemType Directory -Force C:\ci-temp | Out-Null; $env:TEMP = 'C:\ci-temp'; $env:TMP = 'C:\ci-temp'
           python addons/antigravity/agsync/agsync.py selftest
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python addons/antigravity/agsync/test_failclosed.py
