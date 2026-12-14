@@ -1,6 +1,6 @@
 # SHA-256 of every file in this repository (this file excluded).
 91c171a7f4e295966f6e40aba83b0a11a56b4c99b59b9c55fcf54f15df207bc0  .gitattributes
-3b6988a8a4f20f5c9cfdc56cb0349767c7c7823878518a01b65096e943b7b844  .github/workflows/scan-and-test.yml
+17524bcb478478625a908c9c68b7f3c76a01d8870bb46ccdd7ebf77263ebbf90  .github/workflows/scan-and-test.yml
 15ee99986140744984663fabe671fdf910644bff2125b52fd1e3962cd445c374  .gitignore
 e7ca1a69eb3c7d14e7ac8b68f65b0314c7ca4ecb9b1b41b86ea54766aa7847ce  COMPONENTS.md
 26b13059eae0e58deefb2a9aa5538821b9fb3d81f6a4f8834d149127eddfebd8  LICENSE
