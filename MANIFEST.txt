@@ -1,6 +1,6 @@
 # SHA-256 of every file in this repository (this file excluded).
 91c171a7f4e295966f6e40aba83b0a11a56b4c99b59b9c55fcf54f15df207bc0  .gitattributes
-26cc2701bb315c54ce0d645b7fa46ffc8e638f4534ec4b0c21bc8a0b75835cff  .github/workflows/scan-and-test.yml
+c0a33863bb4bc8f3e4047ebce5a9493120f8efdd1075f9f78d927957fe9c320a  .github/workflows/scan-and-test.yml
 15ee99986140744984663fabe671fdf910644bff2125b52fd1e3962cd445c374  .gitignore
 e7ca1a69eb3c7d14e7ac8b68f65b0314c7ca4ecb9b1b41b86ea54766aa7847ce  COMPONENTS.md
 26b13059eae0e58deefb2a9aa5538821b9fb3d81f6a4f8834d149127eddfebd8  LICENSE
@@ -70,7 +70,7 @@ e553c2be62c6f8a412d449aa48dac57ebffe9f37b4e3e0f3963ee0a7be54366b  addons/local-l
 c835c92d8e1159d20a40ca78ad654da7433942c3694ffeda0b376b0c4dfd52cf  core/mods/session-relay/hooks/hooks.json
 c23375b59cff8f779c00fc39692bc1312ff8ebab8da1c0f0b8d5663613b1f325  core/mods/session-relay/hooks/register.ts
 beaad900fc93b5cabdab8cc7ec6410c2f2d2bc4058f32140c1468d2c5a7bda70  core/mods/session-relay/tests/catch.test.ts
-6c0c80b6ab5c6cea25e2b8c801839f43bf939212436287c6310a680cd526e7a0  core/mods/session-relay/tests/relay.test.ts
+30711c3720055068354ee1cbbbf53ac3dafa495147d6f0ff1742d25af880204c  core/mods/session-relay/tests/relay.test.ts
 4087cf0ba92fde503ed0e7c56f37bcb26ad0c085873f10219d0336c0f19b5a8f  core/mods/session-relay/tsconfig.json
 62ba809dfd674dcbc0146c68b73ebdcbac1838b5f338db3c947e6a6b2863d99b  core/mods/session-relay/types/index.d.ts
 29d36c27b024ae1b9d311b25d6bf31006729a138b53a0f8f4c72fc099f7eb864  core/mods/shell-guards/.claude-plugin/plugin.json

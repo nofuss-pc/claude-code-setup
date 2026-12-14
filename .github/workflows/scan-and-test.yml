@@ -50,11 +50,9 @@ jobs:
           if ($rc -ne 0) { throw 'Claude Code install script failed' }
           claude --version
       # every check below runs even when an earlier one failed, so one run lists every failure; the job still fails
-      - name: Use a plain temp folder (agsync refuses a mirror under a link or reparse point; the runner's default is under one)
+      - name: Make a plain temp folder for the add-on tests
         shell: powershell
-        run: |
-          New-Item -ItemType Directory -Force C:\ci-temp\guard-work | Out-Null
-          Add-Content -Encoding utf8 $env:GITHUB_ENV "TEMP=C:\ci-temp`nTMP=C:\ci-temp"
+        run: New-Item -ItemType Directory -Force C:\ci-temp\guard-work | Out-Null
       - name: Validate and test the mods and plugins
         if: ${{ !cancelled() }}
         shell: pwsh
@@ -66,12 +64,15 @@ jobs:
           }
           claude plugin validate core/plugins/fleet-win; if ($LASTEXITCODE -ne 0) { $bad++ }
           if ($bad) { throw "$bad check(s) failed" }
+      # agsync refuses a mirror under a link or reparse point, and the runner's default temp folder is under one
       - name: agsync self-test
         if: ${{ !cancelled() }}
+        env: { TEMP: 'C:\ci-temp', TMP: 'C:\ci-temp' }
         shell: powershell
         run: python addons/antigravity/agsync/agsync.py selftest
       - name: agsync fail-closed test
         if: ${{ !cancelled() }}
+        env: { TEMP: 'C:\ci-temp', TMP: 'C:\ci-temp' }
         shell: powershell
         run: python addons/antigravity/agsync/test_failclosed.py
       - name: agy-guard and ai-bridge fail-closed tests
@@ -80,6 +81,7 @@ jobs:
         run: node --test addons/antigravity/agy-guard/failclosed.test.mjs addons/antigravity/ai-bridge/test/failclosed.test.mjs
       - name: agy-guard watcher self-test
         if: ${{ !cancelled() }}
+        env: { TEMP: 'C:\ci-temp', TMP: 'C:\ci-temp' }
         shell: powershell
         run: |
           # the guard and agsync both fail closed without their settings files: give the self-test minimal ones
