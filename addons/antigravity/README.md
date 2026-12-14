@@ -41,6 +41,8 @@ Each part refuses, and says why, when a setting it needs is missing or empty: it
 - `node --test test/failclosed.test.mjs` in ai-bridge;
 - `python test_failclosed.py` in agsync.
 
+The agy-guard watcher calls agsync for its checks, so it needs agsync's settings filled in too (`agsync.config.json`, from the example): without them every watcher check is refused.
+
 ## Limits (by category)
 - Antigravity runs a broken hook as if it had passed (a missing Node, an unreadable hooks.json, a killed hook); only an organization-required hook fails closed.
 - A rule saved as "always allow" in Antigravity's own settings applies to bridge jobs too.
