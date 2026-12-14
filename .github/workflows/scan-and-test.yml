@@ -97,6 +97,9 @@ jobs:
           exit 1
       - name: fleet-win guard table (Windows PowerShell 5.1)
         if: ${{ !cancelled() }}
+        # the guard waives its delete prompt only inside a long-form %TEMP% two folders deep; the runner's default is an
+        # 8.3 short name (RUNNER~1), so the guard rightly does not trust it
+        env: { TEMP: '${{ runner.temp }}', TMP: '${{ runner.temp }}' }
         shell: powershell
         run: powershell.exe -NoProfile -ExecutionPolicy Bypass -File core/plugins/fleet-win/hooks/guard.test.ps1
       - name: setup.ps1 self-test (Windows PowerShell 5.1)
